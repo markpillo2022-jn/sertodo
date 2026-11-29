@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Sertodo BFCM Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&family=Poppins:wght@700&display=swap">
+<style>
+/* Layout: one-column report. Summary tiles first, then timeline, daily chart, phase cards, tables, open items. */
+:root{
+  --bg:#F7F3EE; --surface:#ffffff; --fg:#1F2B2D; --muted:#5d6a6b; --line:#e4ddd3; --grid:#ece6dc;
+  --accent:#B0582A; --accent-soft:#f6e3d6;
+  --ok:#2c6b4a; --ok-bg:#dcf1e3; --warn:#7a5a00; --warn-bg:#ffeeb0; --bad:#b4361d; --bad-bg:#fde1d8; --wait:#2f5a8a; --wait-bg:#e0ebf7;
+  --s1:#2F6E72; --s3:#B0582A; --empty:#efe9e0;
+  --display:"Instrument Serif",Georgia,serif; --body:"Figtree",system-ui,sans-serif; --eyebrow:"Poppins",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121a1b; --surface:#1a2425; --fg:#f1ece4; --muted:#a6b2b2; --line:#2c3a3b; --grid:#233031;
+  --accent:#e08a57; --accent-soft:#3a271b;
+  --ok:#8fdcaa; --ok-bg:#1d3527; --warn:#f2cf5b; --warn-bg:#3a3115; --bad:#f39a83; --bad-bg:#3e221b; --wait:#a9c8f0; --wait-bg:#1f2d40;
+  --s1:#4a9a9e; --s3:#d0703c; --empty:#223031; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121a1b; --surface:#1a2425; --fg:#f1ece4; --muted:#a6b2b2; --line:#2c3a3b; --grid:#233031;
+  --accent:#e08a57; --accent-soft:#3a271b;
+  --ok:#8fdcaa; --ok-bg:#1d3527; --warn:#f2cf5b; --warn-bg:#3a3115; --bad:#f39a83; --bad-bg:#3e221b; --wait:#a9c8f0; --wait-bg:#1f2d40;
+  --s1:#4a9a9e; --s3:#d0703c; --empty:#223031; color-scheme:dark}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.5;font-size:15px}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:2.5rem;line-height:1.1;margin-top:8px}
+h1 em,h2 em,h3 em{font-style:italic}
+h2{font-size:1.6rem;line-height:1.15}
+h3{font-size:1.4rem}
+.sub{color:var(--muted);margin:6px 0 0;max-width:80ch}
+.sub strong{color:var(--fg)}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-family:var(--eyebrow);font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.note{color:var(--muted);font-size:.86rem;margin:6px 0 0}
+.num{font-variant-numeric:tabular-nums}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.refresh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.refresh .note{margin:0}
+.refresh button{font:600 .88rem var(--body);background:var(--fg);color:var(--bg);border:0;border-radius:99px;padding:7px 16px;cursor:pointer}
+.refresh button:disabled{opacity:.6;cursor:wait}
+.btn2{font:600 .88rem var(--body);color:var(--fg);border:1px solid var(--fg);border-radius:99px;padding:6px 15px;text-decoration:none;white-space:nowrap}
+.btn2:hover{background:var(--accent-soft)}
+.ownerlink{font-size:.85rem;font-weight:600}
+.budget{display:flex;flex-direction:column;gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.tile .v{font-family:var(--display);font-size:2.2rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile .d{font-size:.84rem;color:var(--muted)}
+.tile.hl{border-color:var(--accent)}
+.tile.hl .v{color:var(--accent)}
+.meter{display:flex;height:34px;gap:2px;border-radius:6px;overflow:hidden}
+.seg{height:100%;min-width:2px}
+.seg.planned{background:repeating-linear-gradient(45deg,var(--s3) 0 3px,transparent 3px 8px);opacity:.75;outline:1px solid var(--s3);outline-offset:-1px}
+.seg.planned.ev{background:repeating-linear-gradient(45deg,var(--s1) 0 3px,transparent 3px 8px);outline-color:var(--s1)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted)}
+.key{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.sw.planned{background:repeating-linear-gradient(45deg,var(--s3) 0 2px,transparent 2px 5px);outline:1px solid var(--s3);outline-offset:-1px}
+.sw.planned.ev{background:repeating-linear-gradient(45deg,var(--s1) 0 2px,transparent 2px 5px);outline-color:var(--s1)}
+.key b{color:var(--fg);font-weight:600}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--body);font-size:11px;fill:var(--muted)}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.82rem;box-shadow:0 4px 16px rgba(0,0,0,.12);white-space:nowrap;opacity:0;transition:opacity .1s;z-index:2}
+.tip b{display:block;font-weight:600}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.phases{grid-template-columns:1fr}}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;border-top:4px solid var(--s3)}
+.phase.live{border-top-color:var(--ok)}
+.phase.soon{border-top-style:dashed}
+.phase header{display:flex;flex-direction:column;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.phase .meta{font-size:.85rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat .v{font-family:var(--display);font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .d{font-size:.78rem;color:var(--muted)}
+.mini{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums}
+.mini th,.mini td{padding:5px 0 5px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.mini th:first-child,.mini td:first-child{text-align:left;padding-left:0}
+.mini th{font-family:var(--eyebrow);font-size:.62rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.mini tr:last-child td{border-bottom:0}
+.phase p,.daylist p{margin:0;font-size:.88rem;color:var(--muted)}
+.phase p strong,.daylist strong{color:var(--fg)}
+.daylist{display:flex;flex-direction:column;gap:6px}
+.chip{font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap;display:inline-block}
+.ok{background:var(--ok-bg);color:var(--ok)} .warn{background:var(--warn-bg);color:var(--warn)} .bad{background:var(--bad-bg);color:var(--bad)} .wait{background:var(--wait-bg);color:var(--wait)}
+.timeline{overflow-x:auto}
+.tl{display:grid;grid-template-columns:repeat(12,minmax(66px,1fr));min-width:820px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.day{padding:8px 4px;border-right:1px solid var(--line);font-size:.75rem;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);line-height:1.3}
+.day:nth-child(12){border-right:0}
+.day b{display:block;font-family:var(--display);font-weight:400;font-size:1.35rem;color:var(--fg)}
+.day.today{background:var(--accent-soft)}
+.day.today b,.day.kd b{color:var(--accent)}
+.bar{grid-row:2;padding:6px 8px;font-size:.78rem;font-weight:600;border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.p1{background:var(--accent-soft);color:var(--accent)}
+.bar.p2{background:var(--wait-bg);color:var(--wait)}
+.bar.p3{background:var(--ok-bg);color:var(--ok)}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table.big{border-collapse:collapse;width:100%;min-width:720px;font-size:.88rem;font-variant-numeric:tabular-nums}
+table.big th,table.big td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+table.big th:first-child,table.big td:first-child{text-align:left}
+table.big th{font-family:var(--eyebrow);font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+table.big tbody tr:last-child td{border-bottom:0}
+table.big tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0}
+table.big td.dim{color:var(--muted)}
+table.big tr.peak td{background:var(--accent-soft)}
+.funnel{display:flex;flex-direction:column;gap:6px}
+.frow{display:grid;grid-template-columns:118px minmax(0,1fr) 52px;gap:8px;align-items:center;font-size:.84rem}
+.frow .fl{color:var(--muted)}
+.frow .ft{height:14px;border-radius:0 4px 4px 0;background:var(--s3);min-width:2px}
+.frow .fv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.frow.zero .ft{background:var(--line)}
+.frow.zero .fv{color:var(--muted)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.explain{grid-template-columns:1fr}}
+.explain p,.explain li{color:var(--muted);font-size:.9rem}
+.explain p{margin:4px 0 0}
+.explain ul{margin:6px 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.explain strong{color:var(--fg)}
+footer{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="topbar">
+      <div class="label" id="eyebrow">Sertodo · Meta ads · Black Friday 2026</div>
+      <div class="refresh">
+        <span id="updated" class="note" aria-live="polite">Loading…</span>
+        <button id="refreshBtn" type="button">Refresh</button>
+        <a class="btn2" id="acctLink" target="_blank" rel="noopener">Go to ad account ↗</a>
+        <a id="ownerLink" class="ownerlink" hidden target="_blank" rel="noopener">Pull new numbers from Meta ↗</a>
+      </div>
+    </div>
+    <h1>BFCM 2026: <em>results so far and the plan to finish</em></h1>
+    <p class="sub" id="lead"></p>
+  </div>
+
+  <section class="budget" aria-label="November spend">
+    <div class="tiles" id="tiles"></div>
+    <div class="card">
+      <div class="label" style="margin-bottom:10px" id="meterLabel">Where November's spend goes</div>
+      <div class="meter" id="meter" role="img"></div>
+      <div class="keys" style="margin-top:12px" id="meterKeys"></div>
+    </div>
+  </section>
+
+  <section class="timeline" aria-label="Timeline"><div class="tl" id="tl"></div></section>
+
+  <section class="card">
+    <div class="label">Daily spend, November</div>
+    <h2 style="margin:2px 0 6px">Spend so far, <em>and the plan to finish</em></h2>
+    <div class="keys" style="margin-bottom:8px">
+      <span class="key"><span class="sw" style="background:var(--s1)"></span>Evergreen</span>
+      <span class="key"><span class="sw" style="background:var(--s3)"></span>BFCM campaigns</span>
+      <span class="key"><span class="sw planned"></span>Planned at current budgets</span>
+    </div>
+    <div class="chart" id="daily"><div class="tip" id="tip"></div></div>
+    <p class="note" id="chartNote"></p>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <div>
+      <div class="label">Results by phase</div>
+      <h2>Signups, carts, checkouts <em>and sales</em></h2>
+      <p class="sub">Each funnel counts people who clicked or viewed that phase's ads and then took the step on sertodo.com. The opt-in ads were built for signups, but Meta still tracks what those people bought later.</p>
+    </div>
+    <div class="phases" id="phases"></div>
+    <article class="card" style="border-left:4px solid var(--s1)" id="acctCard"></article>
+    <p class="note">Funnel steps, top to bottom: link clicks, landing page views, signups (opt-in phase only), product views, add to cart, checkout started, purchases. Meta counts these from people who clicked an ad in the last 7 days or viewed one in the last day.</p>
+  </section>
+
+  <section>
+    <div class="label" style="margin-bottom:8px">All campaigns with spend in November</div>
+    <div class="tablewrap">
+      <table class="big">
+        <thead><tr><th>Campaign</th><th>Status</th><th>Spent</th><th>Purchases</th><th>Sales</th><th>ROAS</th></tr></thead>
+        <tbody id="camps"></tbody>
+        <tfoot id="campsFoot"></tfoot>
+      </table>
+    </div>
+    <p class="note">Copper Ticket and VIP early access were signup campaigns, and the Austin Studio Tour boost was a reach campaign, so ROAS isn't how those are judged.</p>
+  </section>
+
+  <section>
+    <div class="label" style="margin-bottom:8px">Remaining budget, day by day</div>
+    <div class="tablewrap">
+      <table class="big">
+        <thead><tr><th id="dayHead">Day</th><th style="text-align:left">Focus</th><th>Still to spend</th><th>November total</th></tr></thead>
+        <tbody id="remaining"></tbody>
+      </table>
+    </div>
+    <p class="note" id="budgetNote"></p>
+  </section>
+
+  <section class="explain">
+    <div class="card"><div class="label">Watch list</div><ul id="watch"></ul></div>
+    <div class="card"><div class="label">What happens next</div><p id="nextNote"></p><p id="shipNote" style="margin-top:10px"></p></div>
+    <div class="card"><div class="label">How we judge it</div><p id="judgeNote"></p></div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+<script>
+(function(){
+  var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var $=function(id){return document.getElementById(id)};
+  var money=function(v,dp){return '$'+Number(v||0).toLocaleString('en-US',{minimumFractionDigits:dp||0,maximumFractionDigits:dp||0})};
+  var m2=function(v){return money(v,2)};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  function parse(d){var p=d.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]))}
+  function iso(dt){return dt.toISOString().slice(0,10)}
+  function addDays(d,n){var x=parse(d);x.setUTCDate(x.getUTCDate()+n);return iso(x)}
+  function nice(d){var x=parse(d);return DOW[x.getUTCDay()]+' '+MON[x.getUTCMonth()]+' '+x.getUTCDate()}
+  function todayIn(tz){return new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+  function ago(s){var m=Math.round((Date.now()-new Date(s))/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);return h<48?h+' h ago':Math.round(h/24)+' days ago'}
+  function roas(v,s){return s>0?v/s:0}
+  function chipFor(r,t){return '<span class="chip '+(r>=t?'ok':r>=t*0.9?'warn':'bad')+'">'+r.toFixed(2)+'</span>'}
+  function tile(l,v,d,hl){return '<div class="tile'+(hl?' hl':'')+'"><div class="label">'+l+'</div><div class="v">'+v+'</div><div class="d">'+d+'</div></div>'}
+  function stat(v,d,c){return '<div class="stat"><div class="v"'+(c?' style="color:'+c+'"':'')+'>'+v+'</div><div class="d">'+d+'</div></div>'}
+  var AM='https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=';
+
+  function render(D){
+    var C=D.config, tz=C.timezone, TZ=C.tz_label||'', T=C.roas_target, today=todayIn(tz), PH=C.phases;
+    var fmtTime=function(s){return new Date(s).toLocaleString('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' '+TZ};
+    var REPO=C.repo, acct=AM+C.ad_account_id;
+    $('acctLink').href=acct;
+    var owner=false;
+    try{ if(location.hash==='#owner')localStorage.setItem('dash-owner','1'); owner=localStorage.getItem('dash-owner')==='1'; }catch(e){ owner=location.hash==='#owner'; }
+    if(owner){var ol=$('ownerLink');ol.hidden=false;ol.href='https://github.com/'+REPO+'/actions/workflows/refresh.yml';}
+
+    var daily=D.daily, byDay={}; daily.forEach(function(r){byDay[r.date]=r});
+    var sum=function(arr,k){return arr.reduce(function(s,r){return s+(r[k]||0)},0)};
+    var spent=sum(daily,'spend'), purch=sum(daily,'purchases'), val=sum(daily,'value'), bfcm=sum(daily,'bfcm'), ever=spent-bfcm;
+    var B=D.budget, saleStart=PH.p2.start;
+    var saleOver=today>C.sale_end;
+
+    // plan for the rest of the sale at current budgets
+    var plan={}, planSale=0, planEv=0, d=today;
+    while(d<=C.sale_end){
+      var r=byDay[d]||{spend:0,bfcm:0};
+      var ps=Math.max(0,B.sale-(d===today?r.bfcm:0)), pe=Math.max(0,B.other-(d===today?(r.spend-r.bfcm):0));
+      plan[d]={sale:ps,ev:pe}; planSale+=ps; planEv+=pe; d=addDays(d,1);
+    }
+    var projected=spent+planSale+planEv;
+    var before=daily.filter(function(r){return r.date<saleStart}), after=daily.filter(function(r){return r.date>=saleStart});
+    var rb=roas(sum(before,'value'),sum(before,'spend')), ra=roas(sum(after,'value'),sum(after,'spend'));
+
+    $('updated').textContent='Updated '+fmtTime(D.updated_at)+' · '+ago(D.updated_at);
+    $('lead').innerHTML='As of '+fmtTime(D.updated_at)+'. November spend is <strong>'+money(spent)+'</strong> with <strong>'+money(val)+'</strong> in tracked sales, a <strong>'+roas(val,spent).toFixed(2)+' ROAS</strong> against our '+T+' target. Since early access opened on '+nice(saleStart)+', Meta ads are at <strong>'+ra.toFixed(2)+' ROAS</strong>. '+
+      (saleOver?'The 20% off sale (COPPER20) ended <strong>'+nice(C.sale_end)+', 11:59 PM '+TZ+'</strong>.':'The 20% off sale (COPPER20) runs through <strong>'+nice(C.sale_end)+', 11:59 PM '+TZ+'</strong> at <strong>'+money(B.sale)+'/day</strong>, and evergreen ads run at about <strong>'+money(B.other)+'/day</strong>. At today\'s budgets, November finishes near <strong>'+money(Math.round(projected/100)*100)+'</strong>.');
+
+    $('tiles').innerHTML=
+      tile('Spent in November',money(spent),'Nov 1 to '+fmtTime(D.updated_at).replace(/^\w+, /,''))+
+      tile('November ROAS',roas(val,spent).toFixed(2),purch+' purchases · '+money(val)+' · target '+T,true)+
+      tile('Live daily budget',money(B.total),money(B.sale)+' sale + '+money(B.other)+' evergreen')+
+      tile(saleOver?'November total':'Projected by '+nice(C.sale_end).slice(4),money(projected),saleOver?'sale ended':'if budgets stay as they are');
+
+    var segs=[{v:ever,c:'var(--s1)',n:'Evergreen so far'},{v:bfcm,c:'var(--s3)',n:'BFCM so far'},{v:planSale,cls:'planned',n:'Sale still planned'},{v:planEv,cls:'planned ev',n:'Evergreen still planned'}];
+    var m=$('meter'); m.innerHTML='';
+    m.setAttribute('aria-label','Of about '+money(projected)+': '+money(ever)+' evergreen so far, '+money(bfcm)+' BFCM so far, '+money(planSale)+' sale planned, '+money(planEv)+' evergreen planned');
+    segs.forEach(function(s){if(s.v<=0)return;var e=document.createElement('div');e.className='seg '+(s.cls||'');if(s.c)e.style.background=s.c;e.style.flex=s.v+' 0 0';e.title=s.n+': '+money(s.v)+' ('+Math.round(s.v/projected*100)+'%)';m.appendChild(e)});
+    $('meterKeys').innerHTML=
+      '<span class="key"><span class="sw" style="background:var(--s1)"></span>Evergreen sales ads so far <b class="num">'+money(ever)+'</b></span>'+
+      '<span class="key"><span class="sw" style="background:var(--s3)"></span>BFCM so far (opt-ins, early access, sale) <b class="num">'+money(bfcm)+'</b></span>'+
+      (planSale>0?'<span class="key"><span class="sw planned"></span>Sale still planned <b class="num">'+money(planSale)+'</b></span>':'')+
+      (planEv>0?'<span class="key"><span class="sw planned ev"></span>Evergreen still planned <b class="num">'+money(planEv)+'</b></span>':'');
+
+    // timeline: 12 days
+    var t0=C.timeline_start, notes=C.day_notes||{}, html='', cols=[];
+    for(var i=0;i<12;i++){var ds=addDays(t0,i),x=parse(ds),isT=ds===today;cols.push(ds);
+      html+='<div class="day'+(notes[ds]?' kd':'')+(isT?' today':'')+'">'+DOW[x.getUTCDay()]+'<b>'+x.getUTCDate()+'</b>'+(isT?'today':(notes[ds]||''))+'</div>'}
+    ['p1','p2','p3'].forEach(function(k){var p=PH[k],a=-1,b=-1;cols.forEach(function(ds,j){if(ds>=p.start&&ds<=p.end){if(a<0)a=j;b=j}});
+      if(a>=0)html+='<div class="bar '+k+'" style="grid-column:'+(a+1)+'/'+(b+2)+'" title="'+esc(p.short)+'">'+esc(p.short)+(k==='p3'?' · '+money(B.sale)+'/day':'')+'</div>'});
+    $('tl').innerHTML=html;
+
+    chart(daily,plan,C.month);
+    var best=daily.slice().sort(function(a,b){return b.value-a.value})[0];
+    $('chartNote').textContent='Hover a day for spend, purchases and ROAS. Best day of the month: '+nice(best.date)+', with '+best.purchases+' purchases and '+money(best.value)+' in sales on '+money(best.spend)+'.';
+
+    // phases
+    var L=['Link clicks','Landing page views','Signups','Product views','Add to cart','Checkout started','Purchases'], K=['link_click','lpv','lead','view_content','add_to_cart','checkout','purchase'];
+    var labels=C.adset_labels||{}, out='';
+    ['p1','p2','p3'].forEach(function(k,ix){
+      var p=PH[k], ph=D.phases[k]||{}, st=today>p.end?'done':(today>=p.start?'live now':'coming up');
+      var h='<article class="phase'+(st==='live now'?' live':st==='coming up'?' soon':'')+'"><header><div class="label">Phase '+(ix+1)+' · '+p.dates+' · '+st+'</div><h3>'+p.title+'</h3><div class="meta">'+p.meta+'</div></header>';
+      var r=roas(ph.purchase_value,ph.spend);
+      if(p.kind==='lead'){
+        h+='<div class="stats">'+stat(money(ph.spend),'spent')+stat(ph.lead,'signups')+stat(ph.lead?m2(ph.spend/ph.lead):'–','per signup')+'</div>';
+        h+='<table class="mini"><thead><tr><th>Campaign</th><th>Spent</th><th>Signups</th><th>Each</th></tr></thead><tbody>'+(ph.campaigns||[]).map(function(c){return '<tr><td><a href="'+acct+'&selected_campaign_ids='+c.id+'" target="_blank" rel="noopener">'+esc(c.name.replace(/ ABO$| \| Leads.*$/,''))+'</a></td><td>'+m2(c.spend)+'</td><td>'+c.lead+'</td><td>'+(c.lead?m2(c.spend/c.lead):'–')+'</td></tr>'}).join('')+'</tbody></table>';
+      } else {
+        h+='<div class="stats">'+stat(money(ph.spend),st==='done'?'spent':'spent so far')+stat(ph.purchase,'purchases')+stat(r?r.toFixed(2):'–','ROAS',r>=T?'var(--ok)':r?'var(--bad)':'')+'</div>';
+        if(ph.adsets&&ph.adsets.length){
+          h+='<table class="mini"><thead><tr><th>Audience</th><th>Daily</th><th>Spent</th><th>ROAS</th></tr></thead><tbody>'+ph.adsets.map(function(a){var ar=roas(a.purchase_value,a.spend);
+            return '<tr><td>'+esc(labels[a.id]||a.name)+'</td><td>'+(a.status!=='ACTIVE'?'off':a.daily_budget?money(a.daily_budget):'CBO')+'</td><td>'+money(a.spend)+'</td><td>'+(a.spend>=20?chipFor(ar,T):'<span class="chip wait">new</span>')+'</td></tr>'}).join('')+'</tbody></table>';
+        }
+      }
+      var keys=p.kind==='lead'?K:K.filter(function(x){return x!=='lead'}), labs=p.kind==='lead'?L:L.filter(function(x){return x!=='Signups'});
+      var vals=keys.map(function(x){return ph[x]||0}), mx=Math.max.apply(null,vals.concat([1]));
+      h+='<div class="funnel">'+vals.map(function(v,i){return '<div class="frow'+(v===0?' zero':'')+'"><span class="fl">'+labs[i]+'</span><span class="ft" style="width:'+Math.max(1,v/mx*100)+'%"></span><span class="fv">'+v.toLocaleString('en-US')+'</span></div>'}).join('')+'</div>';
+      if(p.kind==='lead') h+='<p>Overall cost per signup came in at <strong>'+(ph.lead?m2(ph.spend/ph.lead):'–')+'</strong>. These ads also picked up <strong>'+ph.purchase+' purchases</strong> ('+money(ph.purchase_value)+'), most of them once the sale opened.</p>';
+      else if(k==='p2') h+='<p><strong>'+money(ph.purchase_value)+' in sales</strong> from a small, warm list. '+(ph.checkout?Math.round(ph.purchase/ph.checkout*100)+'% of shoppers who started checkout bought. ':'')+(st==='done'?'It ended on schedule '+nice(p.end)+' at 11:59 PM '+TZ+'.':'')+'</p>';
+      else {
+        h+='<div class="daylist">'+(ph.days||[]).map(function(r){var fin=r.date<today;return '<p><strong>'+nice(r.date)+(fin?'':' so far')+':</strong> '+money(r.spend)+' spent, '+r.purchase+' purchases'+(r.purchase_value?', '+money(r.purchase_value)+' in sales, ROAS '+roas(r.purchase_value,r.spend).toFixed(2):'')+'.</p>'}).join('')+'</div>';
+        var under=(ph.adsets||[]).filter(function(a){return a.status==='ACTIVE'&&a.spend>=20}), ok=under.filter(function(a){return roas(a.purchase_value,a.spend)>=T}).length;
+        h+='<p><strong>'+money(ph.purchase_value)+' in sales</strong> so far. '+ok+' of '+under.length+' live audiences with real spend are at or above '+T+'.</p>';
+      }
+      out+=h+'</article>';
+    });
+    $('phases').innerHTML=out;
+
+    $('acctCard').innerHTML='<div class="label">Whole account · Meta pixel, all campaigns</div><h3 style="margin:2px 0 8px">The sale lifted the whole account, <em>not just the BFCM ads</em></h3>'+
+      '<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">'+stat(rb.toFixed(2),'ROAS before '+nice(saleStart).slice(4))+stat(ra.toFixed(2),'ROAS since '+nice(saleStart).slice(4),'var(--accent)')+stat(sum(after,'purchases'),'purchases since '+nice(saleStart).slice(4))+stat(money(sum(after,'value')),'sales since '+nice(saleStart).slice(4))+stat(money(sum(after,'spend')),'spent since '+nice(saleStart).slice(4))+'</div>'+
+      '<p class="note" style="margin-top:10px">Before the sale the account ran at '+rb.toFixed(2)+' ROAS ('+sum(before,'purchases')+' purchases on '+money(sum(before,'spend'))+'). From '+nice(saleStart)+' on, purchases went from about '+Math.round(sum(before,'purchases')/Math.max(1,before.length))+' a day to about '+Math.round(sum(after,'purchases')/Math.max(1,after.filter(function(r){return r.date<today}).length))+'. Evergreen campaigns kept running alongside the sale, and they share credit for buyers who saw both.</p>';
+
+    // campaign table
+    var phaseOf={}; ['p1','p2','p3'].forEach(function(k){PH[k].campaign_ids.forEach(function(id){phaseOf[id]=PH[k]})});
+    $('camps').innerHTML=D.campaigns.map(function(c){
+      var r=roas(c.purchase_value,c.spend), chip, p=phaseOf[c.id];
+      var status=c.status==='ACTIVE'?(p&&today>p.end?'Ended '+nice(p.end).slice(4):'Live'):'Off';
+      if(c.kind==='signups')chip='<span class="chip wait">signups</span>';
+      else if(c.kind==='reach')chip='<span class="chip wait">reach</span>';
+      else if(c.spend<20)chip='<span class="chip wait">too little spend</span>';
+      else chip=chipFor(r,T);
+      return '<tr><td><a href="'+acct+'&selected_campaign_ids='+c.id+'" target="_blank" rel="noopener">'+esc(c.name.replace(/^-+/,''))+'</a></td><td class="dim">'+status+'</td><td>'+m2(c.spend)+'</td><td>'+c.purchase+'</td><td>'+money(c.purchase_value)+'</td><td>'+chip+'</td></tr>'}).join('');
+    $('campsFoot').innerHTML='<tr><td>Account total</td><td></td><td>'+money(spent)+'</td><td>'+purch+'</td><td>'+money(val)+'</td><td>'+roas(val,spent).toFixed(2)+'</td></tr>';
+
+    // remaining
+    $('dayHead').textContent='Day ('+TZ+')';
+    var run=spent, rows='';
+    Object.keys(plan).sort().forEach(function(dd){var p=plan[dd].sale+plan[dd].ev;run+=p;
+      rows+='<tr'+(notes[dd]?' class="peak"':'')+'><td>'+nice(dd)+(dd===today?' · today':'')+(notes[dd]?' · '+notes[dd]:'')+'</td><td style="text-align:left">'+(dd===C.sale_end?'Last day of COPPER20':'Sale')+' ('+money(plan[dd].sale)+') + evergreen ('+money(plan[dd].ev)+')'+'</td><td>'+money(p)+'</td><td>'+money(run)+'</td></tr>'});
+    $('remaining').innerHTML=rows||'<tr><td colspan="4">No more sale spend planned. The sale has ended.</td></tr>';
+    $('budgetNote').textContent='Live daily budgets read from Meta: '+B.items.slice().sort(function(a,b){return b.daily_budget-a.daily_budget}).map(function(i){return i.name.replace(/^-+/,'').replace(/ \| (ABO|CBO).*$/,'')+' '+money(i.daily_budget,i.daily_budget%1?2:0)}).join(', ')+'. Meta can spend a bit over or under on any one day.';
+
+    // watch list
+    var w=[];
+    (D.phases.p3.adsets||[]).forEach(function(a){var ar=roas(a.purchase_value,a.spend);
+      if(a.status==='ACTIVE'&&a.spend>=50&&ar<T)w.push('<li><strong>'+esc(labels[a.id]||a.name)+'</strong> is at '+ar.toFixed(2)+' ROAS on '+money(a.spend)+' spent'+(a.daily_budget?' ($'+a.daily_budget+'/day)':'')+'.</li>')});
+    D.campaigns.forEach(function(c){var ar=roas(c.purchase_value,c.spend);
+      if(c.status==='ACTIVE'&&c.kind==='sales'&&!phaseOf[c.id]&&c.spend>=200&&ar<T)w.push('<li><strong>'+esc(c.name.replace(/^-+/,''))+'</strong> is at '+ar.toFixed(2)+' ROAS for November.</li>')});
+    $('watch').innerHTML=w.join('')||'<li>Every live sale audience and evergreen campaign is at or above '+T+'.</li>';
+    $('nextNote').innerHTML=C.notes.next; $('shipNote').innerHTML=C.notes.shipping; $('judgeNote').innerHTML=C.notes.judge;
+
+    $('footer').innerHTML='<span>Source: '+D.source+', '+esc(C.client)+' ad account, account time '+TZ+'. Last pulled '+fmtTime(D.updated_at)+'. Numbers update automatically every 6 hours. Planned figures are budgets, not results. Sales are Meta-tracked purchase value, not Shopify revenue.</span>';
+  }
+
+  function chart(daily,plan,month){
+    var box=$('daily'), tip=$('tip'); box.querySelectorAll('svg').forEach(function(s){s.remove()});
+    var by={}; daily.forEach(function(r){by[r.date]=r});
+    var y0=+month.slice(0,4), mo=+month.slice(5,7), n=new Date(Date.UTC(y0,mo,0)).getUTCDate(), mxv=0;
+    var key=function(i){return month+'-'+String(i).padStart(2,'0')};
+    for(var i=1;i<=n;i++){var r=by[key(i)]||{spend:0},p=plan[key(i)];mxv=Math.max(mxv,r.spend+(p?p.sale+p.ev:0))}
+    var step0=mxv>2000?500:mxv>1000?400:200, max=Math.max(step0,Math.ceil(mxv/step0)*step0);
+    var W=1100,H=300,pl=52,pr=8,pt=18,pb=34,cw=W-pl-pr,ch=H-pt-pb,step=cw/n,bw=Math.max(6,step-6),ns='http://www.w3.org/2000/svg';
+    var svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('role','img');svg.setAttribute('aria-label','Daily spend this month, split into evergreen and BFCM, with planned spend for the rest of the sale');
+    var defs=document.createElementNS(ns,'defs');defs.innerHTML='<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--accent-soft)"/><rect width="3" height="7" fill="var(--s3)"/></pattern>';svg.appendChild(defs);
+    function el(t,a){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+    var y=function(v){return pt+ch-(v/max)*ch};
+    for(var g=0;g<=max;g+=step0){el('line',{x1:pl,x2:W-pr,y1:y(g),y2:y(g),stroke:'var(--grid)','stroke-width':1});el('text',{x:pl-6,y:y(g)+4,'text-anchor':'end'}).textContent='$'+g.toLocaleString('en-US')}
+    function top(x,t,h,fill){if(h<=0)return;var r=Math.min(4,h/2);el('path',{d:'M'+x+','+(t+h)+'V'+(t+r)+'Q'+x+','+t+' '+(x+r)+','+t+'H'+(x+bw-r)+'Q'+(x+bw)+','+t+' '+(x+bw)+','+(t+r)+'V'+(t+h)+'Z',fill:fill})}
+    var peak=daily.reduce(function(a,b){return b.spend>a.spend?b:a},daily[0]);
+    for(var i=1;i<=n;i++){
+      var ds=key(i), r=by[ds]||{spend:0,bfcm:0,purchases:0,value:0}, x=pl+(i-1)*step+(step-bw)/2, ev=r.spend-r.bfcm, bf=r.bfcm, a=r.spend, pp=plan[ds], p=pp?pp.sale+pp.ev:0;
+      var dow=DOW[parse(ds).getUTCDay()];
+      if(ev>0){ if(bf>0||p>0) el('rect',{x:x,y:y(ev),width:bw,height:(ev/max)*ch,fill:'var(--s1)'}); else top(x,y(ev),(ev/max)*ch,'var(--s1)'); }
+      if(bf>0){ if(p>0) el('rect',{x:x,y:y(a),width:bw,height:Math.max(0,(bf/max)*ch-1),fill:'var(--s3)'}); else top(x,y(a),Math.max(0,(bf/max)*ch-1),'var(--s3)'); }
+      if(p>0){ top(x,y(a+p),Math.max(0,(p/max)*ch-(a>0?2:0)),'url(#hatch)'); el('text',{x:x+bw/2,y:y(a+p)-6,'text-anchor':'middle',style:'fill:var(--fg);font-weight:600'}).textContent='$'+Math.round(a+p).toLocaleString('en-US'); }
+      else if(ds===peak.date) el('text',{x:x+bw/2,y:y(a)-6,'text-anchor':'middle',style:'fill:var(--fg);font-weight:600'}).textContent='$'+Math.round(a).toLocaleString('en-US');
+      if(i%2===1||i>=24)el('text',{x:x+bw/2,y:H-pb+16,'text-anchor':'middle'}).textContent=i;
+      if(ds.slice(5)==='11-27')el('text',{x:x+bw/2,y:H-pb+30,'text-anchor':'middle',style:'fill:var(--accent);font-weight:600'}).textContent='BF';
+      if(ds.slice(5)==='11-30')el('text',{x:x+bw/2,y:H-pb+30,'text-anchor':'middle',style:'fill:var(--accent);font-weight:600'}).textContent='CM';
+      var hit=el('rect',{x:pl+(i-1)*step,y:pt,width:step,height:ch,fill:'transparent'});
+      (function(ds,r,p,dow,has){hit.addEventListener('mousemove',function(evt){
+        var s='<b>'+dow+' '+nice(ds).slice(4)+'</b>';
+        if(has){s+='Spent: $'+r.spend.toFixed(2)+'<br>';if(r.bfcm>0)s+='BFCM $'+Math.round(r.bfcm)+' · evergreen $'+Math.round(r.spend-r.bfcm)+'<br>';if(r.value>0)s+=r.purchases+' purchases · $'+Math.round(r.value).toLocaleString('en-US')+' · ROAS '+(r.value/r.spend).toFixed(2)+'<br>';}
+        if(p>0)s+=(has?'Still to go: ~$':'Planned: $')+Math.round(p).toLocaleString('en-US');
+        tip.innerHTML=s;var b=box.getBoundingClientRect(),lx=evt.clientX-b.left+12;if(lx>b.width-200)lx=evt.clientX-b.left-200;
+        tip.style.left=lx+'px';tip.style.top=(evt.clientY-b.top-10)+'px';tip.style.opacity=1});
+        hit.addEventListener('mouseleave',function(){tip.style.opacity=0})})(ds,r,p,dow,!!by[ds]);
+    }
+    el('line',{x1:pl,x2:W-pr,y1:y(0),y2:y(0),stroke:'var(--muted)','stroke-width':1});
+    box.appendChild(svg);
+  }
+
+  var btn=$('refreshBtn');
+  function load(manual){
+    btn.disabled=true; btn.textContent='Refreshing…';
+    return fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(function(D){render(D); btn.textContent=manual?'Up to date ✓':'Refresh'; if(manual)setTimeout(function(){btn.textContent='Refresh'},2500)})
+      .catch(function(e){ console.error(e); $('updated').textContent='Couldn\'t load the latest numbers. Try again.'; btn.textContent='Refresh'; })
+      .finally(function(){btn.disabled=false});
+  }
+  btn.addEventListener('click',function(){load(true)});
+  load(false);
+  setInterval(function(){load(false)},10*60*1000);
+})();
+</script>
+</body>
+</html>

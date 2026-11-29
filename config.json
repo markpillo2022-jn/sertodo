@@ -1,0 +1,88 @@
+{
+  "client": "Sertodo",
+  "repo": "markpillo2022-jn/sertodo",
+  "ad_account_id": "228883631797537",
+  "timezone": "America/Chicago",
+  "tz_label": "CT",
+  "month": "2026-11",
+  "roas_target": 4.5,
+  "sale_start": "2026-11-23",
+  "sale_end": "2026-11-30",
+  "phases": {
+    "p1": {
+      "title": "Opt-in lists <em>before the sale</em>",
+      "dates": "Tue Nov 10 to Thu Nov 19",
+      "start": "2026-11-10",
+      "end": "2026-11-19",
+      "kind": "lead",
+      "meta": "Copper Ticket newsletter and VIP early access signups \u00b7 goal $4 to $5 per signup",
+      "campaign_ids": [
+        "120249132348790186",
+        "120249171415010186"
+      ],
+      "since": "2026-11-10",
+      "until": "2026-11-30",
+      "short": "Opt-ins"
+    },
+    "p2": {
+      "title": "Early access <em>20% off</em>",
+      "dates": "Fri Nov 20 to Sun Nov 22",
+      "start": "2026-11-20",
+      "end": "2026-11-22",
+      "kind": "sale",
+      "meta": "BFCM opt-in list only \u00b7 $500/day \u00b7 jam pans and water filter system pages",
+      "campaign_ids": [
+        "120249302309050186"
+      ],
+      "since": "2026-11-20",
+      "until": "2026-11-30",
+      "short": "Early access \u00b7 20% off, opt-in list only"
+    },
+    "p3": {
+      "title": "General sale <em>20% off</em>",
+      "dates": "Mon Nov 23 to Mon Nov 30",
+      "start": "2026-11-23",
+      "end": "2026-11-30",
+      "kind": "sale",
+      "meta": "Code COPPER20 \u00b7 general sale ad sets plus the Jon post scale campaign from Black Friday \u00b7 ads go to the best sellers collection",
+      "campaign_ids": [
+        "120249346760030186",
+        "120249409678530186"
+      ],
+      "since": "2026-11-23",
+      "until": "2026-11-30",
+      "short": "General sale \u00b7 20% off with COPPER20"
+    }
+  },
+  "campaign_kinds": {
+    "120249132348790186": "signups",
+    "120249171415010186": "signups",
+    "120249152361330186": "reach"
+  },
+  "adset_labels": {
+    "120249346765700186": "Cold \u00b7 lookalike 3% purchasers",
+    "120249346765490186": "Website visitors 180d",
+    "120249346765330186": "Full email list",
+    "120249346765210186": "Past buyers",
+    "120249346765040186": "BFCM opt-in list",
+    "120249409581870186": "Cold \u00b7 engaged shoppers 34-65",
+    "120249409642760186": "Added to cart / checkout 90d \u00b7 last chance",
+    "120249409680520186": "Jon post \u00b7 cold broad 34-65",
+    "120249409680500186": "Jon post \u00b7 cold lookalike 3%"
+  },
+  "notes": {
+    "shipping": "Orders after Nov 23 ship in 5 to 10 business days. For delivery by Dec 24: order by <strong>Dec 1</strong> for engraved, Dec 9 for AK/HI/territories, Dec 16 ground, Dec 18 2-day. The sale ads carry the cutoff line.",
+    "next": "COPPER20 and the sale ads stop Mon Nov 30 at 11:59 PM CT. What runs from Dec 1 isn't set yet. Evergreen campaigns keep running as normal.",
+    "judge": "Opt-ins: cost per signup against the $4 to $5 goal. Early access and general sale: ROAS against the <strong>4.5</strong> target, per ad set. Evergreen campaigns: the same 4.5 line on 7 and 14 day results."
+  },
+  "day_notes": {
+    "2026-11-19": "opt-ins end",
+    "2026-11-20": "early access",
+    "2026-11-22": "last day",
+    "2026-11-23": "sale starts",
+    "2026-11-26": "Thanksgiving",
+    "2026-11-27": "Black Friday",
+    "2026-11-30": "Cyber Mon"
+  },
+  "timeline_start": "2026-11-19"
+}

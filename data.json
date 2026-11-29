@@ -1,0 +1,796 @@
+{
+ "updated_at": "2026-11-29T06:55:00Z",
+ "source": "Meta Ads Manager",
+ "config": {
+  "client": "Sertodo",
+  "repo": "markpillo2022-jn/sertodo",
+  "ad_account_id": "228883631797537",
+  "timezone": "America/Chicago",
+  "tz_label": "CT",
+  "month": "2026-11",
+  "roas_target": 4.5,
+  "sale_start": "2026-11-23",
+  "sale_end": "2026-11-30",
+  "phases": {
+   "p1": {
+    "title": "Opt-in lists <em>before the sale</em>",
+    "dates": "Tue Nov 10 to Thu Nov 19",
+    "start": "2026-11-10",
+    "end": "2026-11-19",
+    "kind": "lead",
+    "meta": "Copper Ticket newsletter and VIP early access signups \u00b7 goal $4 to $5 per signup",
+    "campaign_ids": [
+     "120249132348790186",
+     "120249171415010186"
+    ],
+    "since": "2026-11-10",
+    "until": "2026-11-30",
+    "short": "Opt-ins"
+   },
+   "p2": {
+    "title": "Early access <em>20% off</em>",
+    "dates": "Fri Nov 20 to Sun Nov 22",
+    "start": "2026-11-20",
+    "end": "2026-11-22",
+    "kind": "sale",
+    "meta": "BFCM opt-in list only \u00b7 $500/day \u00b7 jam pans and water filter system pages",
+    "campaign_ids": [
+     "120249302309050186"
+    ],
+    "since": "2026-11-20",
+    "until": "2026-11-30",
+    "short": "Early access \u00b7 20% off, opt-in list only"
+   },
+   "p3": {
+    "title": "General sale <em>20% off</em>",
+    "dates": "Mon Nov 23 to Mon Nov 30",
+    "start": "2026-11-23",
+    "end": "2026-11-30",
+    "kind": "sale",
+    "meta": "Code COPPER20 \u00b7 general sale ad sets plus the Jon post scale campaign from Black Friday \u00b7 ads go to the best sellers collection",
+    "campaign_ids": [
+     "120249346760030186",
+     "120249409678530186"
+    ],
+    "since": "2026-11-23",
+    "until": "2026-11-30",
+    "short": "General sale \u00b7 20% off with COPPER20"
+   }
+  },
+  "adset_labels": {
+   "120249346765700186": "Cold \u00b7 lookalike 3% purchasers",
+   "120249346765490186": "Website visitors 180d",
+   "120249346765330186": "Full email list",
+   "120249346765210186": "Past buyers",
+   "120249346765040186": "BFCM opt-in list",
+   "120249409581870186": "Cold \u00b7 engaged shoppers 34-65",
+   "120249409642760186": "Added to cart / checkout 90d \u00b7 last chance",
+   "120249409680520186": "Jon post \u00b7 cold broad 34-65",
+   "120249409680500186": "Jon post \u00b7 cold lookalike 3%"
+  },
+  "notes": {
+   "shipping": "Orders after Nov 23 ship in 5 to 10 business days. For delivery by Dec 24: order by <strong>Dec 1</strong> for engraved, Dec 9 for AK/HI/territories, Dec 16 ground, Dec 18 2-day. The sale ads carry the cutoff line.",
+   "next": "COPPER20 and the sale ads stop Mon Nov 30 at 11:59 PM CT. What runs from Dec 1 isn't set yet. Evergreen campaigns keep running as normal.",
+   "judge": "Opt-ins: cost per signup against the $4 to $5 goal. Early access and general sale: ROAS against the <strong>4.5</strong> target, per ad set. Evergreen campaigns: the same 4.5 line on 7 and 14 day results."
+  },
+  "day_notes": {
+   "2026-11-19": "opt-ins end",
+   "2026-11-20": "early access",
+   "2026-11-22": "last day",
+   "2026-11-23": "sale starts",
+   "2026-11-26": "Thanksgiving",
+   "2026-11-27": "Black Friday",
+   "2026-11-30": "Cyber Mon"
+  },
+  "timeline_start": "2026-11-19"
+ },
+ "daily": [
+  {
+   "date": "2026-11-01",
+   "spend": 690.45,
+   "purchases": 8,
+   "value": 3702.83,
+   "bfcm": 0
+  },
+  {
+   "date": "2026-11-02",
+   "spend": 563.02,
+   "purchases": 7,
+   "value": 4843.4,
+   "bfcm": 0
+  },
+  {
+   "date": "2026-11-03",
+   "spend": 605.33,
+   "purchases": 9,
+   "value": 3468.16,
+   "bfcm": 0
+  },
+  {
+   "date": "2026-11-04",
+   "spend": 617.49,
+   "purchases": 7,
+   "value": 2933.82,
+   "bfcm": 0
+  },
+  {
+   "date": "2026-11-05",
+   "spend": 568.5,
+   "purchases": 9,
+   "value": 3965.92,
+   "bfcm": 0
+  },
+  {
+   "date": "2026-11-06",
+   "spend": 490.3,
+   "purchases": 6,
+   "value": 3489.06,
+   "bfcm": 0
+  },
+  {
+   "date": "2026-11-07",
+   "spend": 454.39,
+   "purchases": 2,
+   "value": 1101.61,
+   "bfcm": 0
+  },
+  {
+   "date": "2026-11-08",
+   "spend": 700.57,
+   "purchases": 6,
+   "value": 4111.89,
+   "bfcm": 0
+  },
+  {
+   "date": "2026-11-09",
+   "spend": 581.39,
+   "purchases": 4,
+   "value": 1182,
+   "bfcm": 0
+  },
+  {
+   "date": "2026-11-10",
+   "spend": 1035.84,
+   "purchases": 4,
+   "value": 1966.75,
+   "bfcm": 449.1
+  },
+  {
+   "date": "2026-11-11",
+   "spend": 1014.45,
+   "purchases": 6,
+   "value": 2058.8,
+   "bfcm": 374.09
+  },
+  {
+   "date": "2026-11-12",
+   "spend": 772.17,
+   "purchases": 9,
+   "value": 10020.15,
+   "bfcm": 184.03
+  },
+  {
+   "date": "2026-11-13",
+   "spend": 813.39,
+   "purchases": 5,
+   "value": 2113,
+   "bfcm": 258.21
+  },
+  {
+   "date": "2026-11-14",
+   "spend": 783.85,
+   "purchases": 5,
+   "value": 1130.71,
+   "bfcm": 399.78
+  },
+  {
+   "date": "2026-11-15",
+   "spend": 1036.3,
+   "purchases": 5,
+   "value": 561.76,
+   "bfcm": 281.98
+  },
+  {
+   "date": "2026-11-16",
+   "spend": 848.68,
+   "purchases": 13,
+   "value": 8120.65,
+   "bfcm": 307.05
+  },
+  {
+   "date": "2026-11-17",
+   "spend": 846.36,
+   "purchases": 8,
+   "value": 7144,
+   "bfcm": 376.4
+  },
+  {
+   "date": "2026-11-18",
+   "spend": 869.12,
+   "purchases": 3,
+   "value": 0,
+   "bfcm": 405.46
+  },
+  {
+   "date": "2026-11-19",
+   "spend": 913.49,
+   "purchases": 8,
+   "value": 2054.31,
+   "bfcm": 464.55
+  },
+  {
+   "date": "2026-11-20",
+   "spend": 1023.26,
+   "purchases": 53,
+   "value": 28041.26,
+   "bfcm": 563.93
+  },
+  {
+   "date": "2026-11-21",
+   "spend": 731.12,
+   "purchases": 24,
+   "value": 16401.37,
+   "bfcm": 437.96
+  },
+  {
+   "date": "2026-11-22",
+   "spend": 1048.22,
+   "purchases": 21,
+   "value": 8938.84,
+   "bfcm": 455.55
+  },
+  {
+   "date": "2026-11-23",
+   "spend": 1521.38,
+   "purchases": 39,
+   "value": 16219.29,
+   "bfcm": 1009.72
+  },
+  {
+   "date": "2026-11-24",
+   "spend": 1345.03,
+   "purchases": 29,
+   "value": 11428.67,
+   "bfcm": 901.1
+  },
+  {
+   "date": "2026-11-25",
+   "spend": 1367.92,
+   "purchases": 23,
+   "value": 9047.86,
+   "bfcm": 930.41
+  },
+  {
+   "date": "2026-11-26",
+   "spend": 1461.32,
+   "purchases": 17,
+   "value": 8467.09,
+   "bfcm": 1040.11
+  },
+  {
+   "date": "2026-11-27",
+   "spend": 1981.23,
+   "purchases": 54,
+   "value": 19883.85,
+   "bfcm": 1587.02
+  },
+  {
+   "date": "2026-11-28",
+   "spend": 1791.33,
+   "purchases": 27,
+   "value": 10841.01,
+   "bfcm": 1556.45
+  },
+  {
+   "date": "2026-11-29",
+   "spend": 70.49,
+   "purchases": 0,
+   "value": 0,
+   "bfcm": 43.36
+  }
+ ],
+ "campaigns": [
+  {
+   "id": "120249346760030186",
+   "name": "BFCM General Sale | 20% Off | ABO | Nov 23-30",
+   "status": "ACTIVE",
+   "stop_time": null,
+   "kind": "sales",
+   "spend": 6313.9,
+   "link_click": 2478,
+   "lpv": 2322,
+   "lead": 19,
+   "view_content": 2425,
+   "add_to_cart": 485,
+   "checkout": 426,
+   "purchase": 122,
+   "purchase_value": 43219.11
+  },
+  {
+   "id": "120212595416270186",
+   "name": "--FFM | WFS | September Test",
+   "status": "ACTIVE",
+   "stop_time": null,
+   "kind": "sales",
+   "spend": 6131.23,
+   "link_click": 8127,
+   "lpv": 7369,
+   "lead": 12,
+   "view_content": 11325,
+   "add_to_cart": 299,
+   "checkout": 242,
+   "purchase": 92,
+   "purchase_value": 48421.66
+  },
+  {
+   "id": "120201464744430186",
+   "name": "--FFM | WFS | TOF CBO | Water | Cold",
+   "status": "ACTIVE",
+   "stop_time": null,
+   "kind": "sales",
+   "spend": 5278.27,
+   "link_click": 9411,
+   "lpv": 8560,
+   "lead": 22,
+   "view_content": 11580,
+   "add_to_cart": 362,
+   "checkout": 278,
+   "purchase": 86,
+   "purchase_value": 36905.26
+  },
+  {
+   "id": "120249171415010186",
+   "name": "BFCM VIP Early Access | Leads | ABO | Nov 11",
+   "status": "PAUSED",
+   "stop_time": null,
+   "kind": "signups",
+   "spend": 2085.64,
+   "link_click": 2459,
+   "lpv": 2371,
+   "lead": 245,
+   "view_content": 1412,
+   "add_to_cart": 116,
+   "checkout": 48,
+   "purchase": 12,
+   "purchase_value": 5339.6
+  },
+  {
+   "id": "120249302309050186",
+   "name": "BFCM Early Access Sale | Opt-in List Only | ABO | Nov 20-23 \u2013 Copy",
+   "status": "ACTIVE",
+   "stop_time": null,
+   "kind": "sales",
+   "spend": 1449.93,
+   "link_click": 403,
+   "lpv": 386,
+   "lead": 16,
+   "view_content": 837,
+   "add_to_cart": 125,
+   "checkout": 111,
+   "purchase": 33,
+   "purchase_value": 18503.31
+  },
+  {
+   "id": "120249132348790186",
+   "name": "Copper Ticket Giveaway ABO",
+   "status": "PAUSED",
+   "stop_time": null,
+   "kind": "signups",
+   "spend": 1422.52,
+   "link_click": 2223,
+   "lpv": 2152,
+   "lead": 706,
+   "view_content": 753,
+   "add_to_cart": 52,
+   "checkout": 40,
+   "purchase": 9,
+   "purchase_value": 9405.32
+  },
+  {
+   "id": "120249030291990186",
+   "name": "FFM | WFS | Horizontal Tests | ABO | Nov 3",
+   "status": "ACTIVE",
+   "stop_time": null,
+   "kind": "sales",
+   "spend": 1392.67,
+   "link_click": 4061,
+   "lpv": 4005,
+   "lead": 9,
+   "view_content": 4586,
+   "add_to_cart": 86,
+   "checkout": 71,
+   "purchase": 23,
+   "purchase_value": 11466.37
+  },
+  {
+   "id": "120248109692650186",
+   "name": "August | Social Posts | BOF| Retargeting",
+   "status": "ACTIVE",
+   "stop_time": null,
+   "kind": "sales",
+   "spend": 828.29,
+   "link_click": 325,
+   "lpv": 315,
+   "lead": 5,
+   "view_content": 669,
+   "add_to_cart": 53,
+   "checkout": 38,
+   "purchase": 12,
+   "purchase_value": 11155.54
+  },
+  {
+   "id": "120249409678530186",
+   "name": "BFCM Scale | Jon During_Sale Post | CBO $500 | Nov 27-30",
+   "status": "ACTIVE",
+   "stop_time": null,
+   "kind": "sales",
+   "spend": 754.27,
+   "link_click": 293,
+   "lpv": 248,
+   "lead": 0,
+   "view_content": 326,
+   "add_to_cart": 57,
+   "checkout": 38,
+   "purchase": 16,
+   "purchase_value": 6131.35
+  },
+  {
+   "id": "120248982644130186",
+   "name": "FFM | WFS | Audience Width Test | Johanna | ABO | Nov 1",
+   "status": "ACTIVE",
+   "stop_time": null,
+   "kind": "sales",
+   "spend": 560.03,
+   "link_click": 271,
+   "lpv": 256,
+   "lead": 4,
+   "view_content": 392,
+   "add_to_cart": 19,
+   "checkout": 12,
+   "purchase": 5,
+   "purchase_value": 2204
+  },
+  {
+   "id": "23856488690990185",
+   "name": "--FFM | TOF | CBO | Water Filter System",
+   "status": "PAUSED",
+   "stop_time": null,
+   "kind": "sales",
+   "spend": 199.14,
+   "link_click": 179,
+   "lpv": 167,
+   "lead": 0,
+   "view_content": 271,
+   "add_to_cart": 6,
+   "checkout": 4,
+   "purchase": 1,
+   "purchase_value": 486.54
+  },
+  {
+   "id": "120249152361330186",
+   "name": "Boost | Austin Studio Tour Reel | Reach | Nov 10",
+   "status": "PAUSED",
+   "stop_time": null,
+   "kind": "reach",
+   "spend": 123.32,
+   "link_click": 0,
+   "lpv": 0,
+   "lead": 0,
+   "view_content": 3,
+   "add_to_cart": 0,
+   "checkout": 0,
+   "purchase": 0,
+   "purchase_value": 0
+  },
+  {
+   "id": "120232505207320186",
+   "name": "Sept - Retargeting",
+   "status": "PAUSED",
+   "stop_time": null,
+   "kind": "sales",
+   "spend": 7.18,
+   "link_click": 2,
+   "lpv": 1,
+   "lead": 0,
+   "view_content": 1,
+   "add_to_cart": 0,
+   "checkout": 0,
+   "purchase": 0,
+   "purchase_value": 0
+  }
+ ],
+ "budget": {
+  "total": 2216.56,
+  "sale": 1780,
+  "other": 436.56,
+  "items": [
+   {
+    "name": "BFCM Scale | Jon During_Sale Post | CBO $500",
+    "campaign_id": "120249409678530186",
+    "daily_budget": 500,
+    "level": "campaign"
+   },
+   {
+    "name": "--FFM | WFS | TOF CBO | Water | Cold",
+    "campaign_id": "120201464744430186",
+    "daily_budget": 193,
+    "level": "campaign"
+   },
+   {
+    "name": "General Sale ad sets",
+    "campaign_id": "120249346760030186",
+    "daily_budget": 1280,
+    "level": "adset"
+   },
+   {
+    "name": "September Test ad sets",
+    "campaign_id": "120212595416270186",
+    "daily_budget": 151.16,
+    "level": "adset"
+   },
+   {
+    "name": "Retargeting ad sets",
+    "campaign_id": "120248109692650186",
+    "daily_budget": 32.4,
+    "level": "adset"
+   },
+   {
+    "name": "PureFlow tests",
+    "campaign_id": "120249030291990186",
+    "daily_budget": 40,
+    "level": "adset"
+   },
+   {
+    "name": "Johanna lookalike",
+    "campaign_id": "120248982644130186",
+    "daily_budget": 20,
+    "level": "adset"
+   }
+  ]
+ },
+ "phases": {
+  "p1": {
+   "spend": 3508.16,
+   "link_click": 4682,
+   "lpv": 4523,
+   "lead": 951,
+   "view_content": 2165,
+   "add_to_cart": 168,
+   "checkout": 88,
+   "purchase": 21,
+   "purchase_value": 14744.92,
+   "started": true,
+   "campaigns": [
+    {
+     "id": "120249132348790186",
+     "name": "Copper Ticket Giveaway ABO",
+     "spend": 1422.52,
+     "link_click": 2223,
+     "lpv": 2152,
+     "lead": 706,
+     "view_content": 753,
+     "add_to_cart": 52,
+     "checkout": 40,
+     "purchase": 9,
+     "purchase_value": 9405.32
+    },
+    {
+     "id": "120249171415010186",
+     "name": "BFCM VIP Early Access | Leads | ABO | Nov 11",
+     "spend": 2085.64,
+     "link_click": 2459,
+     "lpv": 2371,
+     "lead": 245,
+     "view_content": 1412,
+     "add_to_cart": 116,
+     "checkout": 48,
+     "purchase": 12,
+     "purchase_value": 5339.6
+    }
+   ]
+  },
+  "p2": {
+   "spend": 1449.93,
+   "link_click": 403,
+   "lpv": 386,
+   "lead": 16,
+   "view_content": 837,
+   "add_to_cart": 125,
+   "checkout": 111,
+   "purchase": 33,
+   "purchase_value": 18503.31,
+   "started": true,
+   "campaigns": [
+    {
+     "id": "120249302309050186",
+     "name": "BFCM Early Access Sale | Opt-in List Only | ABO | Nov 20-23 \u2013 Copy",
+     "spend": 1449.93,
+     "link_click": 403,
+     "lpv": 386,
+     "lead": 16,
+     "view_content": 837,
+     "add_to_cart": 125,
+     "checkout": 111,
+     "purchase": 33,
+     "purchase_value": 18503.31
+    }
+   ]
+  },
+  "p3": {
+   "spend": 7068.17,
+   "link_click": 2771,
+   "lpv": 2570,
+   "lead": 19,
+   "view_content": 2751,
+   "add_to_cart": 542,
+   "checkout": 464,
+   "purchase": 138,
+   "purchase_value": 49350.46,
+   "started": true,
+   "campaigns": [
+    {
+     "id": "120249346760030186",
+     "name": "BFCM General Sale | 20% Off | ABO | Nov 23-30",
+     "spend": 6313.9,
+     "link_click": 2478,
+     "lpv": 2322,
+     "lead": 19,
+     "view_content": 2425,
+     "add_to_cart": 485,
+     "checkout": 426,
+     "purchase": 122,
+     "purchase_value": 43219.11
+    },
+    {
+     "id": "120249409678530186",
+     "name": "BFCM Scale | Jon During_Sale Post | CBO $500 | Nov 27-30",
+     "spend": 754.27,
+     "link_click": 293,
+     "lpv": 248,
+     "lead": 0,
+     "view_content": 326,
+     "add_to_cart": 57,
+     "checkout": 38,
+     "purchase": 16,
+     "purchase_value": 6131.35
+    }
+   ],
+   "days": [
+    {
+     "date": "2026-11-23",
+     "spend": 1009.72,
+     "purchase": 24,
+     "purchase_value": 7750.22
+    },
+    {
+     "date": "2026-11-24",
+     "spend": 901.1,
+     "purchase": 16,
+     "purchase_value": 5213.43
+    },
+    {
+     "date": "2026-11-25",
+     "spend": 930.41,
+     "purchase": 16,
+     "purchase_value": 5302.87
+    },
+    {
+     "date": "2026-11-26",
+     "spend": 1040.11,
+     "purchase": 13,
+     "purchase_value": 5855.09
+    },
+    {
+     "date": "2026-11-27",
+     "spend": 1587.02,
+     "purchase": 47,
+     "purchase_value": 16633.06
+    },
+    {
+     "date": "2026-11-28",
+     "spend": 1556.45,
+     "purchase": 23,
+     "purchase_value": 8787.79
+    },
+    {
+     "date": "2026-11-29",
+     "spend": 43.36,
+     "purchase": 0,
+     "purchase_value": 0
+    }
+   ],
+   "adsets": [
+    {
+     "id": "120249346765700186",
+     "name": "General Sale | Cold | LAL 3% purchasers 30-65 | Purchase | $450",
+     "campaign_id": "120249346760030186",
+     "status": "ACTIVE",
+     "daily_budget": 450,
+     "spend": 2271.09,
+     "purchase": 45,
+     "purchase_value": 16666.61
+    },
+    {
+     "id": "120249346765490186",
+     "name": "General Sale | Website visitors 180d | Purchase | $250",
+     "campaign_id": "120249346760030186",
+     "status": "ACTIVE",
+     "daily_budget": 250,
+     "spend": 1044.29,
+     "purchase": 29,
+     "purchase_value": 10693.29
+    },
+    {
+     "id": "120249346765040186",
+     "name": "General Sale | BFCM 2026 opt-in list | Purchase | $50",
+     "campaign_id": "120249346760030186",
+     "status": "ACTIVE",
+     "daily_budget": 50,
+     "spend": 888.04,
+     "purchase": 9,
+     "purchase_value": 2959.99
+    },
+    {
+     "id": "120249346765330186",
+     "name": "General Sale | Full email list | Purchase | $150",
+     "campaign_id": "120249346760030186",
+     "status": "ACTIVE",
+     "daily_budget": 150,
+     "spend": 882.23,
+     "purchase": 15,
+     "purchase_value": 5662.31
+    },
+    {
+     "id": "120249346765210186",
+     "name": "General Sale | Past buyers (all time) | Purchase | $150",
+     "campaign_id": "120249346760030186",
+     "status": "ACTIVE",
+     "daily_budget": 150,
+     "spend": 880.73,
+     "purchase": 22,
+     "purchase_value": 6290.91
+    },
+    {
+     "id": "120249409680520186",
+     "name": "Scale | Cold | Broad 34-65 | Jon post",
+     "campaign_id": "120249409678530186",
+     "status": "ACTIVE",
+     "daily_budget": null,
+     "spend": 418.4,
+     "purchase": 8,
+     "purchase_value": 2063.42
+    },
+    {
+     "id": "120249409680500186",
+     "name": "Scale | Cold | LAL 3% purchasers | Jon post",
+     "campaign_id": "120249409678530186",
+     "status": "ACTIVE",
+     "daily_budget": null,
+     "spend": 335.87,
+     "purchase": 8,
+     "purchase_value": 4067.93
+    },
+    {
+     "id": "120249409581870186",
+     "name": "General Sale | Cold | Engaged Shoppers 34-65 | Purchase | $180",
+     "campaign_id": "120249346760030186",
+     "status": "ACTIVE",
+     "daily_budget": 180,
+     "spend": 272.66,
+     "purchase": 2,
+     "purchase_value": 946
+    },
+    {
+     "id": "120249409642760186",
+     "name": "General Sale | ATC+IC 90d | Last chance | Purchase | $50",
+     "campaign_id": "120249346760030186",
+     "status": "ACTIVE",
+     "daily_budget": 50,
+     "spend": 74.86,
+     "purchase": 0,
+     "purchase_value": 0
+    }
+   ]
+  }
+ }
+}
