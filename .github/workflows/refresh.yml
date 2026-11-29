@@ -3,7 +3,7 @@ name: Refresh dashboard
 on:
   workflow_dispatch:        # the "Run workflow" button (what the dashboard's Update link opens)
   schedule:
-    - cron: "7 */6 * * *"   # backup: every 6 hours
+    - cron: "7 * * * *"     # every hour
   push:
     branches: [main]
 

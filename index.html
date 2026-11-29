@@ -355,7 +355,7 @@ footer{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;ga
     $('watch').innerHTML=w.join('')||'<li>Every live sale audience and evergreen campaign is at or above '+T+'.</li>';
     $('nextNote').innerHTML=C.notes.next; $('shipNote').innerHTML=C.notes.shipping; $('judgeNote').innerHTML=C.notes.judge;
 
-    $('footer').innerHTML='<span>Source: '+D.source+', '+esc(C.client)+' ad account, account time '+TZ+'. Last pulled '+fmtTime(D.updated_at)+'. Numbers update automatically every 6 hours. Planned figures are budgets, not results. Sales are Meta-tracked purchase value, not Shopify revenue.</span>';
+    $('footer').innerHTML='<span>Source: '+D.source+', '+esc(C.client)+' ad account, account time '+TZ+'. Last pulled '+fmtTime(D.updated_at)+'. Numbers update automatically every hour. Planned figures are budgets, not results. Sales are Meta-tracked purchase value, not Shopify revenue.</span>';
   }
 
   function chart(daily,plan,month){
