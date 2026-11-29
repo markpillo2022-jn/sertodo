@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-29T06:55:00Z",
+ "updated_at": "2026-11-29T14:12:03Z",
  "source": "Meta Ads Manager",
  "config": {
   "client": "Sertodo",
@@ -145,7 +145,7 @@
    "date": "2026-11-09",
    "spend": 581.39,
    "purchases": 4,
-   "value": 1182,
+   "value": 1182.0,
    "bfcm": 0
   },
   {
@@ -173,7 +173,7 @@
    "date": "2026-11-13",
    "spend": 813.39,
    "purchases": 5,
-   "value": 2113,
+   "value": 2113.0,
    "bfcm": 258.21
   },
   {
@@ -201,14 +201,14 @@
    "date": "2026-11-17",
    "spend": 846.36,
    "purchases": 8,
-   "value": 7144,
+   "value": 7144.0,
    "bfcm": 376.4
   },
   {
    "date": "2026-11-18",
    "spend": 869.12,
    "purchases": 3,
-   "value": 0,
+   "value": 0.0,
    "bfcm": 405.46
   },
   {
@@ -269,24 +269,24 @@
   },
   {
    "date": "2026-11-27",
-   "spend": 1981.23,
+   "spend": 1981.24,
    "purchases": 54,
    "value": 19883.85,
-   "bfcm": 1587.02
+   "bfcm": 1587.03
   },
   {
    "date": "2026-11-28",
-   "spend": 1791.33,
-   "purchases": 27,
-   "value": 10841.01,
-   "bfcm": 1556.45
+   "spend": 1792.04,
+   "purchases": 29,
+   "value": 11321.01,
+   "bfcm": 1557.16
   },
   {
    "date": "2026-11-29",
-   "spend": 70.49,
-   "purchases": 0,
-   "value": 0,
-   "bfcm": 43.36
+   "spend": 549.27,
+   "purchases": 2,
+   "value": 1376.0,
+   "bfcm": 427.79
   }
  ],
  "campaigns": [
@@ -294,17 +294,17 @@
    "id": "120249346760030186",
    "name": "BFCM General Sale | 20% Off | ABO | Nov 23-30",
    "status": "ACTIVE",
-   "stop_time": null,
+   "stop_time": "2026-11-30T23:59:00-0600",
    "kind": "sales",
-   "spend": 6313.9,
-   "link_click": 2478,
-   "lpv": 2322,
+   "spend": 6543.36,
+   "link_click": 2569,
+   "lpv": 2395,
    "lead": 19,
-   "view_content": 2425,
-   "add_to_cart": 485,
-   "checkout": 426,
-   "purchase": 122,
-   "purchase_value": 43219.11
+   "view_content": 2468,
+   "add_to_cart": 490,
+   "checkout": 432,
+   "purchase": 123,
+   "purchase_value": 43411.11
   },
   {
    "id": "120212595416270186",
@@ -312,13 +312,13 @@
    "status": "ACTIVE",
    "stop_time": null,
    "kind": "sales",
-   "spend": 6131.23,
-   "link_click": 8127,
-   "lpv": 7369,
-   "lead": 12,
-   "view_content": 11325,
+   "spend": 6165.66,
+   "link_click": 8157,
+   "lpv": 7402,
+   "lead": 13,
+   "view_content": 11359,
    "add_to_cart": 299,
-   "checkout": 242,
+   "checkout": 244,
    "purchase": 92,
    "purchase_value": 48421.66
   },
@@ -328,21 +328,21 @@
    "status": "ACTIVE",
    "stop_time": null,
    "kind": "sales",
-   "spend": 5278.27,
-   "link_click": 9411,
-   "lpv": 8560,
+   "spend": 5314.4,
+   "link_click": 9447,
+   "lpv": 8595,
    "lead": 22,
-   "view_content": 11580,
-   "add_to_cart": 362,
-   "checkout": 278,
-   "purchase": 86,
-   "purchase_value": 36905.26
+   "view_content": 11619,
+   "add_to_cart": 363,
+   "checkout": 281,
+   "purchase": 87,
+   "purchase_value": 37565.26
   },
   {
    "id": "120249171415010186",
    "name": "BFCM VIP Early Access | Leads | ABO | Nov 11",
    "status": "PAUSED",
-   "stop_time": null,
+   "stop_time": "2026-11-19T23:59:00-0600",
    "kind": "signups",
    "spend": 2085.64,
    "link_click": 2459,
@@ -358,13 +358,13 @@
    "id": "120249302309050186",
    "name": "BFCM Early Access Sale | Opt-in List Only | ABO | Nov 20-23 \u2013 Copy",
    "status": "ACTIVE",
-   "stop_time": null,
+   "stop_time": "2026-11-22T23:59:00-0600",
    "kind": "sales",
    "spend": 1449.93,
    "link_click": 403,
    "lpv": 386,
    "lead": 16,
-   "view_content": 837,
+   "view_content": 842,
    "add_to_cart": 125,
    "checkout": 111,
    "purchase": 33,
@@ -392,15 +392,31 @@
    "status": "ACTIVE",
    "stop_time": null,
    "kind": "sales",
-   "spend": 1392.67,
-   "link_click": 4061,
-   "lpv": 4005,
+   "spend": 1405.46,
+   "link_click": 4069,
+   "lpv": 4014,
    "lead": 9,
-   "view_content": 4586,
+   "view_content": 4596,
    "add_to_cart": 86,
    "checkout": 71,
    "purchase": 23,
    "purchase_value": 11466.37
+  },
+  {
+   "id": "120249409678530186",
+   "name": "BFCM Scale | Jon During_Sale Post | CBO $500 | Nov 27-30",
+   "status": "ACTIVE",
+   "stop_time": "2026-11-30T23:59:00-0600",
+   "kind": "sales",
+   "spend": 909.96,
+   "link_click": 354,
+   "lpv": 301,
+   "lead": 0,
+   "view_content": 357,
+   "add_to_cart": 63,
+   "checkout": 42,
+   "purchase": 18,
+   "purchase_value": 7135.35
   },
   {
    "id": "120248109692650186",
@@ -408,31 +424,15 @@
    "status": "ACTIVE",
    "stop_time": null,
    "kind": "sales",
-   "spend": 828.29,
-   "link_click": 325,
-   "lpv": 315,
+   "spend": 838.54,
+   "link_click": 326,
+   "lpv": 316,
    "lead": 5,
-   "view_content": 669,
+   "view_content": 671,
    "add_to_cart": 53,
    "checkout": 38,
    "purchase": 12,
    "purchase_value": 11155.54
-  },
-  {
-   "id": "120249409678530186",
-   "name": "BFCM Scale | Jon During_Sale Post | CBO $500 | Nov 27-30",
-   "status": "ACTIVE",
-   "stop_time": null,
-   "kind": "sales",
-   "spend": 754.27,
-   "link_click": 293,
-   "lpv": 248,
-   "lead": 0,
-   "view_content": 326,
-   "add_to_cart": 57,
-   "checkout": 38,
-   "purchase": 16,
-   "purchase_value": 6131.35
   },
   {
    "id": "120248982644130186",
@@ -440,15 +440,15 @@
    "status": "ACTIVE",
    "stop_time": null,
    "kind": "sales",
-   "spend": 560.03,
+   "spend": 569.56,
    "link_click": 271,
    "lpv": 256,
    "lead": 4,
-   "view_content": 392,
+   "view_content": 393,
    "add_to_cart": 19,
    "checkout": 12,
    "purchase": 5,
-   "purchase_value": 2204
+   "purchase_value": 2204.0
   },
   {
    "id": "23856488690990185",
@@ -470,7 +470,7 @@
    "id": "120249152361330186",
    "name": "Boost | Austin Studio Tour Reel | Reach | Nov 10",
    "status": "PAUSED",
-   "stop_time": null,
+   "stop_time": "2026-11-22T17:00:00-0600",
    "kind": "reach",
    "spend": 123.32,
    "link_click": 0,
@@ -480,7 +480,7 @@
    "add_to_cart": 0,
    "checkout": 0,
    "purchase": 0,
-   "purchase_value": 0
+   "purchase_value": 0.0
   },
   {
    "id": "120232505207320186",
@@ -496,60 +496,129 @@
    "add_to_cart": 0,
    "checkout": 0,
    "purchase": 0,
-   "purchase_value": 0
+   "purchase_value": 0.0
   }
  ],
  "budget": {
   "total": 2216.56,
-  "sale": 1780,
+  "sale": 1780.0,
   "other": 436.56,
   "items": [
    {
-    "name": "BFCM Scale | Jon During_Sale Post | CBO $500",
+    "name": "BFCM Scale | Jon During_Sale Post | CBO $500 | Nov 27-30",
     "campaign_id": "120249409678530186",
-    "daily_budget": 500,
+    "daily_budget": 500.0,
     "level": "campaign"
    },
    {
     "name": "--FFM | WFS | TOF CBO | Water | Cold",
     "campaign_id": "120201464744430186",
-    "daily_budget": 193,
+    "daily_budget": 193.0,
     "level": "campaign"
    },
    {
-    "name": "General Sale ad sets",
+    "name": "General Sale | ATC+IC 90d | Last chance | Purchase | $50",
+    "id": "120249409642760186",
     "campaign_id": "120249346760030186",
-    "daily_budget": 1280,
+    "daily_budget": 50.0,
     "level": "adset"
    },
    {
-    "name": "September Test ad sets",
-    "campaign_id": "120212595416270186",
-    "daily_budget": 151.16,
+    "name": "General Sale | Cold | Engaged Shoppers 34-65 | Purchase | $180",
+    "id": "120249409581870186",
+    "campaign_id": "120249346760030186",
+    "daily_budget": 180.0,
     "level": "adset"
    },
    {
-    "name": "Retargeting ad sets",
-    "campaign_id": "120248109692650186",
-    "daily_budget": 32.4,
+    "name": "General Sale | Cold | LAL 3% purchasers 30-65 | Purchase | $450",
+    "id": "120249346765700186",
+    "campaign_id": "120249346760030186",
+    "daily_budget": 450.0,
     "level": "adset"
    },
    {
-    "name": "PureFlow tests",
+    "name": "General Sale | Website visitors 180d | Purchase | $250",
+    "id": "120249346765490186",
+    "campaign_id": "120249346760030186",
+    "daily_budget": 250.0,
+    "level": "adset"
+   },
+   {
+    "name": "General Sale | Full email list | Purchase | $150",
+    "id": "120249346765330186",
+    "campaign_id": "120249346760030186",
+    "daily_budget": 150.0,
+    "level": "adset"
+   },
+   {
+    "name": "General Sale | Past buyers (all time) | Purchase | $150",
+    "id": "120249346765210186",
+    "campaign_id": "120249346760030186",
+    "daily_budget": 150.0,
+    "level": "adset"
+   },
+   {
+    "name": "General Sale | BFCM 2026 opt-in list | Purchase | $50",
+    "id": "120249346765040186",
+    "campaign_id": "120249346760030186",
+    "daily_budget": 50.0,
+    "level": "adset"
+   },
+   {
+    "name": "PureFlow video | Whole Foods Audience 34-65 | $20 | Nov 16",
+    "id": "120249252372930186",
     "campaign_id": "120249030291990186",
-    "daily_budget": 40,
+    "daily_budget": 20.0,
     "level": "adset"
    },
    {
-    "name": "Johanna lookalike",
+    "name": "PureFlow video | Master Stack 30+ | $20 | Nov 16",
+    "id": "120249252372710186",
+    "campaign_id": "120249030291990186",
+    "daily_budget": 20.0,
+    "level": "adset"
+   },
+   {
+    "name": "Johanna | LAL 3% 180D Purchasers | $20",
+    "id": "120248982644370186",
     "campaign_id": "120248982644130186",
-    "daily_budget": 20,
+    "daily_budget": 20.0,
+    "level": "adset"
+   },
+   {
+    "name": "ATC+IC-30days",
+    "id": "120248823808790186",
+    "campaign_id": "120248109692650186",
+    "daily_budget": 10.4,
+    "level": "adset"
+   },
+   {
+    "name": "Johanna relaunch Oct.",
+    "id": "120248755200590186",
+    "campaign_id": "120212595416270186",
+    "daily_budget": 73.21,
+    "level": "adset"
+   },
+   {
+    "name": "IG post august ad",
+    "id": "120248454176730186",
+    "campaign_id": "120248109692650186",
+    "daily_budget": 22.0,
+    "level": "adset"
+   },
+   {
+    "name": "-Whole Foods Audience",
+    "id": "120213942102980186",
+    "campaign_id": "120212595416270186",
+    "daily_budget": 77.95,
     "level": "adset"
    }
   ]
  },
  "phases": {
   "p1": {
+   "started": true,
    "spend": 3508.16,
    "link_click": 4682,
    "lpv": 4523,
@@ -559,7 +628,6 @@
    "checkout": 88,
    "purchase": 21,
    "purchase_value": 14744.92,
-   "started": true,
    "campaigns": [
     {
      "id": "120249132348790186",
@@ -590,16 +658,16 @@
    ]
   },
   "p2": {
+   "started": true,
    "spend": 1449.93,
    "link_click": 403,
    "lpv": 386,
    "lead": 16,
-   "view_content": 837,
+   "view_content": 842,
    "add_to_cart": 125,
    "checkout": 111,
    "purchase": 33,
    "purchase_value": 18503.31,
-   "started": true,
    "campaigns": [
     {
      "id": "120249302309050186",
@@ -608,7 +676,7 @@
      "link_click": 403,
      "lpv": 386,
      "lead": 16,
-     "view_content": 837,
+     "view_content": 842,
      "add_to_cart": 125,
      "checkout": 111,
      "purchase": 33,
@@ -617,86 +685,128 @@
    ]
   },
   "p3": {
-   "spend": 7068.17,
-   "link_click": 2771,
-   "lpv": 2570,
-   "lead": 19,
-   "view_content": 2751,
-   "add_to_cart": 542,
-   "checkout": 464,
-   "purchase": 138,
-   "purchase_value": 49350.46,
    "started": true,
+   "spend": 7453.32,
+   "link_click": 2923,
+   "lpv": 2696,
+   "lead": 19,
+   "view_content": 2825,
+   "add_to_cart": 553,
+   "checkout": 474,
+   "purchase": 141,
+   "purchase_value": 50546.46,
    "campaigns": [
     {
      "id": "120249346760030186",
      "name": "BFCM General Sale | 20% Off | ABO | Nov 23-30",
-     "spend": 6313.9,
-     "link_click": 2478,
-     "lpv": 2322,
+     "spend": 6543.36,
+     "link_click": 2569,
+     "lpv": 2395,
      "lead": 19,
-     "view_content": 2425,
-     "add_to_cart": 485,
-     "checkout": 426,
-     "purchase": 122,
-     "purchase_value": 43219.11
+     "view_content": 2468,
+     "add_to_cart": 490,
+     "checkout": 432,
+     "purchase": 123,
+     "purchase_value": 43411.11
     },
     {
      "id": "120249409678530186",
      "name": "BFCM Scale | Jon During_Sale Post | CBO $500 | Nov 27-30",
-     "spend": 754.27,
-     "link_click": 293,
-     "lpv": 248,
+     "spend": 909.96,
+     "link_click": 354,
+     "lpv": 301,
      "lead": 0,
-     "view_content": 326,
-     "add_to_cart": 57,
-     "checkout": 38,
-     "purchase": 16,
-     "purchase_value": 6131.35
+     "view_content": 357,
+     "add_to_cart": 63,
+     "checkout": 42,
+     "purchase": 18,
+     "purchase_value": 7135.35
     }
    ],
    "days": [
     {
      "date": "2026-11-23",
      "spend": 1009.72,
+     "link_click": 426,
+     "lpv": 412,
+     "lead": 3,
+     "view_content": 441,
+     "add_to_cart": 133,
+     "checkout": 107,
      "purchase": 24,
      "purchase_value": 7750.22
     },
     {
      "date": "2026-11-24",
      "spend": 901.1,
+     "link_click": 435,
+     "lpv": 408,
+     "lead": 6,
+     "view_content": 412,
+     "add_to_cart": 92,
+     "checkout": 68,
      "purchase": 16,
      "purchase_value": 5213.43
     },
     {
      "date": "2026-11-25",
      "spend": 930.41,
+     "link_click": 416,
+     "lpv": 397,
+     "lead": 4,
+     "view_content": 399,
+     "add_to_cart": 62,
+     "checkout": 61,
      "purchase": 16,
      "purchase_value": 5302.87
     },
     {
      "date": "2026-11-26",
      "spend": 1040.11,
+     "link_click": 412,
+     "lpv": 378,
+     "lead": 2,
+     "view_content": 287,
+     "add_to_cart": 49,
+     "checkout": 42,
      "purchase": 13,
      "purchase_value": 5855.09
     },
     {
      "date": "2026-11-27",
-     "spend": 1587.02,
+     "spend": 1587.03,
+     "link_click": 484,
+     "lpv": 453,
+     "lead": 4,
+     "view_content": 670,
+     "add_to_cart": 129,
+     "checkout": 122,
      "purchase": 47,
      "purchase_value": 16633.06
     },
     {
      "date": "2026-11-28",
-     "spend": 1556.45,
-     "purchase": 23,
-     "purchase_value": 8787.79
+     "spend": 1557.16,
+     "link_click": 573,
+     "lpv": 516,
+     "lead": 0,
+     "view_content": 545,
+     "add_to_cart": 78,
+     "checkout": 66,
+     "purchase": 24,
+     "purchase_value": 9075.79
     },
     {
      "date": "2026-11-29",
-     "spend": 43.36,
-     "purchase": 0,
-     "purchase_value": 0
+     "spend": 427.79,
+     "link_click": 177,
+     "lpv": 132,
+     "lead": 0,
+     "view_content": 71,
+     "add_to_cart": 10,
+     "checkout": 8,
+     "purchase": 1,
+     "purchase_value": 716.0
     }
    ],
    "adsets": [
@@ -705,8 +815,14 @@
      "name": "General Sale | Cold | LAL 3% purchasers 30-65 | Purchase | $450",
      "campaign_id": "120249346760030186",
      "status": "ACTIVE",
-     "daily_budget": 450,
-     "spend": 2271.09,
+     "daily_budget": 450.0,
+     "spend": 2341.22,
+     "link_click": 1301,
+     "lpv": 1217,
+     "lead": 9,
+     "view_content": 999,
+     "add_to_cart": 157,
+     "checkout": 136,
      "purchase": 45,
      "purchase_value": 16666.61
     },
@@ -715,28 +831,30 @@
      "name": "General Sale | Website visitors 180d | Purchase | $250",
      "campaign_id": "120249346760030186",
      "status": "ACTIVE",
-     "daily_budget": 250,
-     "spend": 1044.29,
+     "daily_budget": 250.0,
+     "spend": 1079.3,
+     "link_click": 548,
+     "lpv": 514,
+     "lead": 0,
+     "view_content": 609,
+     "add_to_cart": 137,
+     "checkout": 102,
      "purchase": 29,
      "purchase_value": 10693.29
-    },
-    {
-     "id": "120249346765040186",
-     "name": "General Sale | BFCM 2026 opt-in list | Purchase | $50",
-     "campaign_id": "120249346760030186",
-     "status": "ACTIVE",
-     "daily_budget": 50,
-     "spend": 888.04,
-     "purchase": 9,
-     "purchase_value": 2959.99
     },
     {
      "id": "120249346765330186",
      "name": "General Sale | Full email list | Purchase | $150",
      "campaign_id": "120249346760030186",
      "status": "ACTIVE",
-     "daily_budget": 150,
-     "spend": 882.23,
+     "daily_budget": 150.0,
+     "spend": 916.67,
+     "link_click": 243,
+     "lpv": 231,
+     "lead": 0,
+     "view_content": 290,
+     "add_to_cart": 65,
+     "checkout": 72,
      "purchase": 15,
      "purchase_value": 5662.31
     },
@@ -745,10 +863,32 @@
      "name": "General Sale | Past buyers (all time) | Purchase | $150",
      "campaign_id": "120249346760030186",
      "status": "ACTIVE",
-     "daily_budget": 150,
-     "spend": 880.73,
-     "purchase": 22,
-     "purchase_value": 6290.91
+     "daily_budget": 150.0,
+     "spend": 904.19,
+     "link_click": 238,
+     "lpv": 220,
+     "lead": 0,
+     "view_content": 295,
+     "add_to_cart": 70,
+     "checkout": 68,
+     "purchase": 23,
+     "purchase_value": 6482.91
+    },
+    {
+     "id": "120249346765040186",
+     "name": "General Sale | BFCM 2026 opt-in list | Purchase | $50",
+     "campaign_id": "120249346760030186",
+     "status": "ACTIVE",
+     "daily_budget": 50.0,
+     "spend": 898.55,
+     "link_click": 134,
+     "lpv": 133,
+     "lead": 10,
+     "view_content": 207,
+     "add_to_cart": 51,
+     "checkout": 47,
+     "purchase": 9,
+     "purchase_value": 2959.99
     },
     {
      "id": "120249409680520186",
@@ -756,9 +896,15 @@
      "campaign_id": "120249409678530186",
      "status": "ACTIVE",
      "daily_budget": null,
-     "spend": 418.4,
-     "purchase": 8,
-     "purchase_value": 2063.42
+     "spend": 514.35,
+     "link_click": 213,
+     "lpv": 185,
+     "lead": 0,
+     "view_content": 229,
+     "add_to_cart": 40,
+     "checkout": 24,
+     "purchase": 10,
+     "purchase_value": 3067.42
     },
     {
      "id": "120249409680500186",
@@ -766,7 +912,13 @@
      "campaign_id": "120249409678530186",
      "status": "ACTIVE",
      "daily_budget": null,
-     "spend": 335.87,
+     "spend": 395.61,
+     "link_click": 144,
+     "lpv": 116,
+     "lead": 0,
+     "view_content": 128,
+     "add_to_cart": 23,
+     "checkout": 18,
      "purchase": 8,
      "purchase_value": 4067.93
     },
@@ -775,20 +927,32 @@
      "name": "General Sale | Cold | Engaged Shoppers 34-65 | Purchase | $180",
      "campaign_id": "120249346760030186",
      "status": "ACTIVE",
-     "daily_budget": 180,
-     "spend": 272.66,
+     "daily_budget": 180.0,
+     "spend": 314.33,
+     "link_click": 95,
+     "lpv": 72,
+     "lead": 0,
+     "view_content": 64,
+     "add_to_cart": 10,
+     "checkout": 7,
      "purchase": 2,
-     "purchase_value": 946
+     "purchase_value": 946.0
     },
     {
      "id": "120249409642760186",
      "name": "General Sale | ATC+IC 90d | Last chance | Purchase | $50",
      "campaign_id": "120249346760030186",
      "status": "ACTIVE",
-     "daily_budget": 50,
-     "spend": 74.86,
+     "daily_budget": 50.0,
+     "spend": 89.1,
+     "link_click": 9,
+     "lpv": 6,
+     "lead": 0,
+     "view_content": 3,
+     "add_to_cart": 0,
+     "checkout": 0,
      "purchase": 0,
-     "purchase_value": 0
+     "purchase_value": 0.0
     }
    ]
   }
